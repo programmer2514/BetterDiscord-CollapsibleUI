@@ -2416,7 +2416,7 @@ const styles = {
             transform: translateX(calc((1 - var(--cui-channel-list-toggled)) * 1000000000px));
           }
 
-          .${modules.user?.buttons} > *:not(:last-child):not(.gameActivityToggleButton_fd3fb5) {
+          .${modules.user?.buttons} > *:not(:last-child):not([class*="gameActivityToggleButton"]) {
             transition: width var(--cui-transition-speed) !important;
             overflow: hidden !important;
           }
@@ -2429,7 +2429,11 @@ const styles = {
             gap: 0px !important;
           }
 
-          .${modules.user?.buttons} > *:not(:last-child):not(.gameActivityToggleButton_fd3fb5) {
+          .${modules.user?.buttons}:not(:has(> [class*="gameActivityToggleButton"])) > *:not(:last-child) {
+            width: 0px !important;
+          }
+
+          .${modules.user?.buttons}:has(> [class*="gameActivityToggleButton"]) > *:not(:last-child):not(:nth-last-child(2)):not([class*="gameActivityToggleButton"]) {
             width: 0px !important;
           }
         `.replace(/\s+/g, ' '));
